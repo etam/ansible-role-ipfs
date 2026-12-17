@@ -11,8 +11,8 @@
     name: "{{ ipfs_dep_python3_yaml }}"
     state: present
 
-- name: Get service facts
-  ansible.builtin.service_facts:
+#- name: Get service facts
+#  ansible.builtin.service_facts:
 
 - name: Create ipfs group
   become: true
@@ -47,7 +47,8 @@
 - name: Download ipfs
   become: true
   ansible.builtin.unarchive:
-    src: "{{ ((not ipfs_force_https_download) and (ansible_facts.services[\"ipfs.service\"] is defined and ansible_facts.services[\"ipfs.service\"].state == \"running\")) | ternary(ipfs_local_release_url, ipfs_public_release_url) }}"
+    #src: "{{ ((not ipfs_force_https_download) and (ansible_facts.services[\"ipfs.service\"] is defined and ansible_facts.services[\"ipfs.service\"].state == \"running\")) | ternary(ipfs_local_release_url, ipfs_public_release_url) }}"
+    src: "{{ ipfs_public_release_url }}"
     dest: "/usr/local/lib/ipfs-{{ ipfs_version }}/"
     creates: "/usr/local/lib/ipfs-{{ ipfs_version }}/kubo"
     remote_src: true

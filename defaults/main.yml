@@ -5,7 +5,7 @@ ipfs_home_dir: /var/lib/ipfs
 ipfs_version: 0.43.2
 ipfs_init_profile: server
 ipfs_gc_when: 05:00
-ipfs_force_https_download: true
+#ipfs_force_https_download: true
 ipfs_force_migration: true
 
 ipfs_swarm_port: 4001
